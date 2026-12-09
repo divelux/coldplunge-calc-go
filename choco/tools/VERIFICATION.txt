@@ -1,0 +1,29 @@
+VERIFICATION
+Verification is intended to assist the Chocolatey moderators and community
+in verifying that this package's contents are trustworthy.
+
+coldplunge-calc.exe is built by the package maintainer (DIVELUX, the software's
+author) from the source code at https://github.com/divelux/coldplunge-calc-go
+(tag v1.0.0) and is the same file as in the GitHub release:
+
+  https://github.com/divelux/coldplunge-calc-go/releases/download/v1.0.0/coldplunge-calc-1.0.0-windows-amd64.zip
+
+To verify:
+
+1. Download the zip above and extract coldplunge-calc.exe, or rebuild it from the
+   tagged source with Go 1.23.4 (the build is reproducible):
+
+     git clone --branch v1.0.0 https://github.com/divelux/coldplunge-calc-go
+     cd coldplunge-calc-go
+     set CGO_ENABLED=0& set GOOS=windows& set GOARCH=amd64
+     go build -trimpath -buildvcs=false -ldflags "-s -w -X main.version=1.0.0" -o coldplunge-calc.exe .
+
+2. Compare checksums:
+
+     Get-FileHash .\coldplunge-calc.exe -Algorithm SHA256
+
+   checksum type: sha256
+   checksum: 8EE5BCE7B44E38081189A80391C8C9879D3FD24554FF320B74A1313B97E468F3
+
+The file LICENSE.txt in this folder is the MIT license the software is
+released under (https://github.com/divelux/coldplunge-calc-go/blob/main/LICENSE).

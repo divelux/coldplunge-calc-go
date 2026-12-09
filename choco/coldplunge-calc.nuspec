@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>coldplunge-calc</id>
+    <version>1.0.0</version>
+    <title>coldplunge-calc</title>
+    <authors>DIVELUX</authors>
+    <owners>divelux</owners>
+    <projectUrl>https://diveluxwellness.com/tools/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/divelux/coldplunge-calc-go@v1.0.0/choco/icon.png</iconUrl>
+    <copyright>2026 DIVELUX Inc.</copyright>
+    <licenseUrl>https://github.com/divelux/coldplunge-calc-go/blob/main/LICENSE</licenseUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <projectSourceUrl>https://github.com/divelux/coldplunge-calc-go</projectSourceUrl>
+    <packageSourceUrl>https://github.com/divelux/coldplunge-calc-go/tree/main/choco</packageSourceUrl>
+    <docsUrl>https://github.com/divelux/coldplunge-calc-go#readme</docsUrl>
+    <bugTrackerUrl>https://github.com/divelux/coldplunge-calc-go/issues</bugTrackerUrl>
+    <tags>cold-plunge ice-bath chiller calculator electricity-cost cli portable foss</tags>
+    <summary>Command-line cold plunge calculator: pounds of ice to cool a tub, tub volume and fill line, chiller electricity cost by U.S. state.</summary>
+    <description><![CDATA[`coldplunge-calc` answers three practical questions about a home cold plunge or ice bath.
+
+### Features
+
+- `coldplunge-calc ice 100 70 50 --bag 10`: how much ice cools 100 gallons from 70 °F to 50 °F. An energy balance with the heat of fusion of ice and a 20 % heat-loss allowance (`--loss` to change it); bag count and cost with `--bag` and `--price`
+- `coldplunge-calc volume round --diameter 32 --height 30 --depth 26 --body 180`: tub volume to the brim, how much water to pour so it reaches your shoulders once you sit in, water weight and floor load. Round, rectangular and oval tubs
+- `coldplunge-calc chiller 500 8 --state California`: monthly and yearly electricity cost of a water chiller, with bundled U.S. EIA residential prices for all 50 states and DC, or your own rate with `--rate`
+- `--metric` for liters, °C, kg and cm
+- One portable executable, no installer, no network access, no dependencies
+
+A Go port of the Python package coldplunge-calc; the test suite requires identical output to the original on 6,000 random inputs. The same calculators run in the browser at diveluxwellness.com/tools.
+
+For general education only, not medical advice. Talk to your doctor before cold or heat exposure, especially if you have a heart condition, high blood pressure, are pregnant, or have Raynaud's. Plug a chiller only into a GFCI-protected outlet and follow its manual.
+
+### Usage
+
+```
+coldplunge-calc --help
+coldplunge-calc --metric ice 400 20 10 --bag 5
+coldplunge-calc states
+```
+]]></description>
+    <releaseNotes>https://github.com/divelux/coldplunge-calc-go/releases/tag/v1.0.0</releaseNotes>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools" />
+  </files>
+</package>
